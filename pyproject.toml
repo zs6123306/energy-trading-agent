@@ -1,0 +1,44 @@
+[project]
+name = "yuanyou-agent-platform"
+version = "0.1.0"
+description = "缘有智网 Agent 平台 - 面向能源行业的 Multi-Agent 协同架构"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic",
+    "httpx",
+    "python-dotenv",
+    "chromadb",
+    "openai",
+    "langchain-text-splitters",
+    "sse-starlette",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "ruff",
+]
+forecast = [
+    "pandas",
+    "numpy",
+    "openpyxl",
+    "pymysql",
+]
+
+[tool.setuptools.packages.find]
+include = ["agents*", "api*", "orchestrator*"]
+exclude = ["frontend*", "infra*", "scripts*", "tests*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
